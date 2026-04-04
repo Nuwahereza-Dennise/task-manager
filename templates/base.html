@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Task Manager</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #0f0f13; color: #e8e8f0; font-family: sans-serif; padding: 1rem; }
+    header { max-width: 860px; margin: 0 auto; padding: 2rem 0 1rem; display: flex; justify-content: space-between; align-items: center; }
+    header h1 { font-size: 1.8rem; color: #7c6af7; }
+    main { max-width: 860px; margin: 0 auto; padding-bottom: 4rem; }
+    .flash { padding: 0.75rem 1rem; border-radius: 8px; margin-bottom: 1rem; font-size: 0.875rem; }
+    .flash.success { background: rgba(74,222,128,0.1); border: 1px solid #4ade80; color: #4ade80; }
+    .flash.error { background: rgba(248,113,113,0.1); border: 1px solid #f87171; color: #f87171; }
+    .card { background: #1a1a24; border: 1px solid #2e2e42; border-radius: 12px; padding: 1.5rem; margin-bottom: 1rem; }
+    .card:hover { border-color: #7c6af7; }
+    .card-title { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.4rem; }
+    .card-desc { font-size: 0.875rem; color: #888899; }
+    .card-meta { font-size: 0.75rem; color: #888899; margin-top: 0.5rem; }
+    .card-actions { display: flex; gap: 0.5rem; margin-top: 1rem; }
+    .badge { font-size: 0.7rem; font-weight: 600; padding: 0.25rem 0.65rem; border-radius: 20px; text-transform: uppercase; }
+    .badge-pending { background: rgba(250,204,21,0.15); color: #facc15; }
+    .badge-progress { background: rgba(96,165,250,0.15); color: #60a5fa; }
+    .badge-done { background: rgba(74,222,128,0.15); color: #4ade80; }
+    .btn { display: inline-flex; padding: 0.5rem 1rem; border-radius: 8px; font-size: 0.82rem; font-weight: 600; cursor: pointer; text-decoration: none; border: none; font-family: inherit; }
+    .btn-primary { background: #7c6af7; color: #fff; }
+    .btn-secondary { background: transparent; border: 1px solid #2e2e42; color: #e8e8f0; }
+    .btn-danger { background: transparent; border: 1px solid rgba(248,113,113,0.3); color: #f87171; }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+    .top-bar h2 { font-size: 1rem; color: #888899; }
+    .form-card { background: #1a1a24; border: 1px solid #2e2e42; border-radius: 16px; padding: 2rem; }
+    .form-group { margin-bottom: 1.25rem; }
+    label { display: block; font-size: 0.8rem; font-weight: 600; color: #888899; text-transform: uppercase; margin-bottom: 0.45rem; }
+    input[type="text"], textarea, select { width: 100%; background: #0f0f13; border: 1px solid #2e2e42; border-radius: 8px; color: #e8e8f0; font-family: inherit; font-size: 0.95rem; padding: 0.65rem 0.9rem; outline: none; }
+    textarea { resize: vertical; min-height: 90px; }
+    .form-actions { display: flex; gap: 0.75rem; margin-top: 1.5rem; }
+    .page-title { font-size: 1.5rem; margin-bottom: 1.5rem; }
+    nav a { font-size: 0.85rem; color: #7c6af7; text-decoration: none; display: inline-block; margin-bottom: 1.5rem; }
+    .empty { text-align: center; padding: 4rem 2rem; color: #888899; }
+    .empty h2 { font-size: 1.5rem; margin-bottom: 0.5rem; color: #e8e8f0; }
+    .card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Task Manager</h1>
+    <span style="font-size:0.75rem;color:#888899;">Railway PaaS Demo</span>
+  </header>
+  <main>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <div class="flash {{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

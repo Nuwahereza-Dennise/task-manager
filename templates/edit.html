@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<nav><a href="{{ url_for('index') }}">← Back to Tasks</a></nav>
+<div class="page-title">Edit Task</div>
+<div class="form-card">
+  <form action="{{ url_for('edit', task_id=task.id) }}" method="POST">
+    <div class="form-group">
+      <label for="title">Title *</label>
+      <input type="text" id="title" name="title" value="{{ task.title }}" required />
+    </div>
+    <div class="form-group">
+      <label for="description">Description</label>
+      <textarea id="description" name="description">{{ task.description or '' }}</textarea>
+    </div>
+    <div class="form-group">
+      <label for="status">Status</label>
+      <select id="status" name="status">
+        <option value="Pending" {% if task.status == 'Pending' %}selected{% endif %}>Pending</option>
+        <option value="In Progress" {% if task.status == 'In Progress' %}selected{% endif %}>In Progress</option>
+        <option value="Done" {% if task.status == 'Done' %}selected{% endif %}>Done</option>
+      </select>
+    </div>
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">Save Changes</button>
+      <a href="{{ url_for('index') }}" class="btn btn-secondary">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="top-bar">
+  <h2>{{ tasks|length }} task{{ 's' if tasks|length != 1 else '' }} total</h2>
+  <a href="{{ url_for('create') }}" class="btn btn-primary">+ New Task</a>
+</div>
+{% if tasks %}
+  {% for task in tasks %}
+    {% if task.status == 'In Progress' %}
+      {% set badge_class = 'badge-progress' %}
+    {% elif task.status == 'Done' %}
+      {% set badge_class = 'badge-done' %}
+    {% else %}
+      {% set badge_class = 'badge-pending' %}
+    {% endif %}
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">{{ task.title }}</div>
+          {% if task.description %}
+            <div class="card-desc">{{ task.description }}</div>
+          {% endif %}
+        </div>
+        <span class="badge {{ badge_class }}">{{ task.status }}</span>
+      </div>
+      <div class="card-meta">Created {{ task.created_at.strftime('%b %d, %Y at %H:%M') }}</div>
+      <div class="card-actions">
+        <a href="{{ url_for('edit', task_id=task.id) }}" class="btn btn-secondary">Edit</a>
+        <form action="{{ url_for('delete', task_id=task.id) }}" method="POST" onsubmit="return confirm('Delete this task?')">
+          <button type="submit" class="btn btn-danger">Delete</button>
+        </form>
+      </div>
+    </div>
+  {% endfor %}
+{% else %}
+  <div class="empty">
+    <h2>No tasks yet</h2>
+    <p>Create your first task to get started.</p>
+    <br/>
+    <a href="{{ url_for('create') }}" class="btn btn-primary">+ Create Task</a>
+  </div>
+{% endif %}
+{% endblock %}
